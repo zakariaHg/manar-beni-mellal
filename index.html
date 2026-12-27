@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مَنار | دليل الدعم المدرسي ببني ملال ونواحيها</title>
+  <meta name="description" content="منصة مَنار الرسمية لدليل أساتذة السوايع ومراكز الدعم والتقوية في بني ملال ونواحيها مع بحث فوري، مفضلة، وتواصل مباشر عبر واتساب." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f2544;
+      --navy-2: #173663;
+      --gold: #d4a017;
+      --green: #15803d;
+      --green-2: #166534;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --whatsapp: #16a34a;
+      --danger: #dc2626;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(15, 37, 68, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .ico {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ico svg { width: 100%; height: 100%; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(15, 37, 68, 0.22);
+      border: 1.5px solid rgba(212, 160, 23, 0.6);
+    }
+    .brand-title { font-size: 1.18rem; font-weight: 800; color: var(--navy); line-height: 1.15; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-2); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-2); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--navy-2); }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 10px; }
+
+    /* Admin-only controls hidden from public by default */
+    .admin-only { display: none !important; }
+    body.admin-unlocked .admin-only { display: inline-flex !important; }
+
+    /* Electronic Ticker Board */
+    .ticker-bar {
+      background: #09182e;
+      color: #fff;
+      border-bottom: 2px solid rgba(212, 160, 23, 0.55);
+      overflow: hidden;
+    }
+    .ticker-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+      min-height: 44px;
+    }
+    .ticker-label {
+      background: linear-gradient(135deg, var(--gold), #b45309);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticker-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      white-space: nowrap;
+      padding-inline: 18px;
+      animation: tickerScroll 34s linear infinite;
+    }
+    .ticker-bar:hover .ticker-track,
+    .ticker-bar.paused .ticker-track {
+      animation-play-state: paused;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .ticker-item:hover { border-color: #facc15; color: #fde047; }
+    .ticker-tag {
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .ticker-toggle {
+      background: transparent;
+      border: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      color: #facc15;
+      padding: 0 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(212, 160, 23, 0.24), transparent 42%),
+        linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 46px 18px 86px;
+    }
+    .hero-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 auto 12px;
+      max-width: 840px;
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.24;
+    }
+    .hero h1 span { color: #facc15; }
+    .hero p { margin: 0 auto; max-width: 700px; color: rgba(255, 255, 255, 0.9); }
+
+    /* Search & Stats */
+    .search-wrap {
+      max-width: 1160px;
+      margin: -56px auto 28px;
+      padding: 0 18px;
+      position: relative;
+      z-index: 10;
+    }
+    .search-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.93rem;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--navy-2); background: #fff; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(15, 37, 68, 0.04);
+    }
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); }
+
+    /* Sections */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 18px 44px; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(15, 37, 68, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card.featured { border-color: rgba(212, 160, 23, 0.75); box-shadow: 0 12px 26px rgba(212, 160, 23, 0.14); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #eef2ff; color: var(--navy); }
+    .badge-gold { background: #fef3c7; color: #92400e; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .fav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .fav-btn.active { color: #e11d48; border-color: #fecdd3; background: #fff1f2; }
+    .card h3 { margin: 0; font-size: 1.12rem; font-weight: 800; color: var(--navy); }
+    .meta { font-size: 0.89rem; color: var(--muted); display: flex; flex-direction: column; gap: 5px; }
+    .meta-row { display: flex; align-items: center; gap: 7px; }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .price { font-weight: 800; color: var(--green-2); font-size: 0.94rem; }
+    .card-actions { display: flex; gap: 8px; }
+
+    /* Info & FAQ */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #facc15;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+    details {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    summary { font-weight: 700; color: var(--navy); cursor: pointer; list-style: none; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 0.93rem; }
+
+    /* Footer */
+    footer { background: var(--navy); color: rgba(255, 255, 255, 0.88); padding: 38px 18px; margin-top: 32px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+    footer h4 { margin: 0 0 10px; color: #facc15; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .social-chip { padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); font-size: 0.84rem; display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      border-radius: 20px;
+      padding: 24px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-head h3 { margin: 0; color: var(--navy); font-size: 1.2rem; }
+    .close-btn { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 10px; cursor: pointer; font-weight: 800; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    .settings-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+    }
+
+    @media (max-width: 980px) {
+      .search-card, .stats-grid, .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .search-card, .stats-grid, .steps-grid, .grid, .form-grid { grid-template-columns: 1fr; }
+      .ticker-label { padding: 0 10px; font-size: 0.76rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="handleBrandTap()" title="منصة مَنار">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L3 7.5L12 12L21 7.5L12 3Z" fill="#facc15"/>
+            <path d="M6 10.5V16C6 18.2 8.7 20 12 20C15.3 20 18 18.2 18 16V10.5L12 13.5L6 10.5Z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">مَنار</div>
+          <div class="brand-sub">دليل الدعم المدرسي · بني ملال ونواحيها</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline admin-only" onclick="openSettingsModal('general')">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </span>
+          الإعدادات
+        </button>
+        <button class="btn btn-outline admin-only" onclick="lockAdmin()">خروج الإدارة</button>
+        <button class="btn btn-green" onclick="openAddModal()">+ أضف إعلانك مجاناً</button>
+      </div>
+    </div>
+
+    <!-- اللوحة الإلكترونية المتحركة -->
+    <div id="tickerBar" class="ticker-bar" aria-label="لوحة إعلانات المنصة المتحركة">
+      <div class="ticker-inner">
+        <div class="ticker-label">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>
+            </svg>
+          </span>
+          لوحة الإعلانات
+        </div>
+        <div class="ticker-viewport">
+          <div id="tickerTrack" class="ticker-track"></div>
+        </div>
+        <button id="tickerToggleBtn" class="ticker-toggle" onclick="toggleTicker()" title="إيقاف أو تشغيل اللوحة">
+          إيقاف
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="pill">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </span>
+        بني ملال المدينة والنواحي — دليل رسمي للتواصل المباشر
+      </div>
+      <h1>اختار أحسن أستاذ أو مركز دعم قريب ليك في <span>بني ملال</span></h1>
+      <p>محرك بحث فوري حسب المادة والمستوى والمنطقة، قائمة مفضلة، لوحة إعلانات حية، وتواصل مباشر عبر واتساب بدون وسطاء.</p>
+    </div>
+  </section>
+
+  <div class="search-wrap">
+    <div class="search-card">
+      <div class="field">
+        <label for="qInput">كلمة البحث</label>
+        <input id="qInput" type="text" placeholder="اسم الأستاذ، المركز، أو الحي..." oninput="renderAll()" />
+      </div>
+      <div class="field">
+        <label for="subjectSelect">المادة</label>
+        <select id="subjectSelect" onchange="renderAll()">
+          <option value="">جميع المواد</option>
+          <option value="الرياضيات">الرياضيات</option>
+          <option value="الفيزياء والكيمياء">الفيزياء والكيمياء</option>
+          <option value="علوم الحياة والأرض">علوم الحياة والأرض</option>
+          <option value="الفرنسية">الفرنسية</option>
+          <option value="الإنجليزية">الإنجليزية</option>
+          <option value="التاريخ والجغرافيا">التاريخ والجغرافيا</option>
+          <option value="متعدد المواد">متعدد المواد</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="levelSelect">المستوى الدراسي</label>
+        <select id="levelSelect" onchange="renderAll()">
+          <option value="">جميع المستويات</option>
+          <option value="ابتدائي">ابتدائي</option>
+          <option value="إعدادي">إعدادي</option>
+          <option value="ثانوي تأهيلي">ثانوي تأهيلي</option>
+          <option value="باكالوريا">باكالوريا</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="areaSelect">المنطقة / الحي</label>
+        <select id="areaSelect" onchange="renderAll()">
+          <option value="">بني ملال والنواحي (الكل)</option>
+          <option value="بني ملال - المدينة">بني ملال - المدينة</option>
+          <option value="فم أودي">فم أودي</option>
+          <option value="أولاد يعيش">أولاد يعيش</option>
+          <option value="أوربيع">أوربيع</option>
+          <option value="نواحي أخرى">نواحي أخرى</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        </div>
+        <div>
+          <div id="statTotal" class="stat-val">0</div>
+          <div class="stat-lbl">إجمالي الإعلانات</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg></span>
+        </div>
+        <div>
+          <div id="statCenters" class="stat-val">0</div>
+          <div class="stat-lbl">مراكز الدعم</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        </div>
+        <div>
+          <div id="statTeachers" class="stat-val">0</div>
+          <div class="stat-lbl">أساتذة أفراد</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        </div>
+        <div>
+          <div id="statFavs" class="stat-val">0</div>
+          <div class="stat-lbl">المحفوظ في المفضلة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="featuredSection" style="margin-bottom: 34px;">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="ico" style="color:var(--gold)"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          عروض مميزة
+        </h2>
+      </div>
+      <div id="featuredGrid" class="grid"></div>
+    </section>
+
+    <section style="margin-bottom: 42px;">
+      <div class="section-head">
+        <h2 class="section-title">الدليل الكامل (<span id="countLabel">0</span>)</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-type="all" onclick="setType('all', this)">الكل</button>
+          <button class="tab" data-type="teacher" onclick="setType('teacher', this)">أساتذة أفراد</button>
+          <button class="tab" data-type="center" onclick="setType('center', this)">مراكز دعم</button>
+          <button class="tab" data-type="favorites" onclick="setType('favorites', this)">المفضلة</button>
+        </div>
+      </div>
+      <div id="allGrid" class="grid"></div>
+    </section>
+
+    <section style="margin-bottom: 38px;">
+      <div class="section-head">
+        <h2 class="section-title">كيف تعمل منصة مَنار؟</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3 style="margin:0 0 6px; color:var(--navy);">ابحث وقارن بسهولة</h3>
+          <p style="margin:0; color:var(--muted); font-size:0.92rem;">صفّ حسب المادة، المستوى، والمنطقة في بني ملال ونواحيها مع إمكانية حفظ العروض في المفضلة.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3 style="margin:0 0 6px; color:var(--navy);">تواصل مباشر عبر واتساب</h3>
+          <p style="margin:0; color:var(--muted); font-size:0.92rem;">افتح بطاقة التفاصيل أو اضغط واتساب لإرسال رسالة جاهزة تستفسر فيها عن الأفواج والأثمنة.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3 style="margin:0 0 6px; color:var(--navy);">إدراج ومراجعة منظمة</h3>
+          <p style="margin:0; color:var(--muted); font-size:0.92rem;">تُرسل طلبات الإضافة عبر واتساب للإدارة للمراجعة والنشر بعد التحقق والموافقة.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+      </div>
+      <details>
+        <summary>كيف أضيف إعلان مركز دعم أو أستاذ في المنصة؟</summary>
+        <p>اضغط على «أضف إعلانك مجاناً» لإرسال الطلب عبر واتساب للإدارة، وسيتم مراجعته وإدراجه بعد التأكيد.</p>
+      </details>
+      <details>
+        <summary>هل يمكن للزوار تعديل إعدادات الموقع أو حذف الإعلانات؟</summary>
+        <p>لا، لوحة الإدارة والإعدادات محصورة بصاحب المنصة فقط وتعمل عبر صلاحيات ورمز مرور خاص.</p>
+      </details>
+      <details>
+        <summary>كيف أحتفظ بنسخة احتياطية من بيانات الموقع؟</summary>
+        <p>من لوحة الإدارة يمكن تصدير نسخة JSON لحفظ البيانات واسترجاعها أو تحديث ملف النشر عند الحاجة.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>منصة مَنار</h4>
+        <p style="margin:0; font-size:0.92rem;">دليل محلي يربط التلاميذ والأسر بأساتذة السوايع ومراكز الدعم في بني ملال المدينة والنواحي.</p>
+      </div>
+      <div>
+        <h4>تواصل الإدارة</h4>
+        <p id="footerPhone" style="margin:0 0 8px; font-size:0.9rem;">واتساب: 0667076316</p>
+        <a id="footerWaBtn" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener" href="https://wa.me/212667076316">مراسلة الإدارة</a>
+      </div>
+      <div>
+        <h4>منصاتنا</h4>
+        <div id="footerSocials" class="social-links"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Details Modal -->
+  <div id="detailsModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('detailsModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">تفاصيل العرض</h3>
+        <button class="close-btn" onclick="closeModal('detailsModal')">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Add Listing Modal -->
+  <div id="addModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('addModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>أضف إعلانك مجاناً في مَنار</h3>
+        <button class="close-btn" onclick="closeModal('addModal')">✕</button>
+      </div>
+      <form onsubmit="submitListingToWhatsApp(event)" class="form-grid">
+        <div class="field">
+          <label>الصفة</label>
+          <select id="fType" required>
+            <option value="أستاذ فردي">أستاذ فردي</option>
+            <option value="مركز دعم">مركز دعم</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>الاسم (الأستاذ أو المركز)</label>
+          <input id="fName" type="text" required placeholder="مثال: مركز الأفق للدعم" />
+        </div>
+        <div class="field">
+          <label>المادة</label>
+          <input id="fSubject" type="text" required placeholder="الرياضيات / متعدد المواد" />
+        </div>
+        <div class="field">
+          <label>المستوى</label>
+          <input id="fLevel" type="text" required placeholder="إعدادي، ثانوي، باكالوريا" />
+        </div>
+        <div class="field">
+          <label>المنطقة أو الحي</label>
+          <input id="fArea" type="text" required placeholder="بني ملال المدينة أو فم أودي..." />
+        </div>
+        <div class="field">
+          <label>رقم واتساب التواصل</label>
+          <input id="fPhone" type="tel" required placeholder="06XXXXXXXX" />
+        </div>
+        <div class="field full">
+          <label>نبذة مختصرة / الثمن التقريبي</label>
+          <textarea id="fNotes" rows="3" placeholder="أوقات الحصص، نظام المجموعات أو الساعات الفردية..."></textarea>
+        </div>
+        <div class="field full" style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('addModal')">إلغاء</button>
+          <button type="submit" class="btn btn-whatsapp">إرسال الطلب عبر واتساب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Unlock Modal -->
+  <div id="adminAuthModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('adminAuthModal')">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-head">
+        <h3>دخول الإدارة</h3>
+        <button class="close-btn" onclick="closeModal('adminAuthModal')">✕</button>
+      </div>
+      <form onsubmit="verifyAdminPasscode(event)">
+        <div class="field" style="margin-bottom:14px;">
+          <label for="adminCodeInput">أدخل رمز المرور الخاص بالإدارة</label>
+          <input id="adminCodeInput" type="password" required placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('adminAuthModal')">إلغاء</button>
+          <button type="submit" class="btn btn-navy">تأكيد الدخول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal (Admin Only) -->
+  <div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('settingsModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>إعدادات منصة مَنار (الإدارة)</h3>
+        <button class="close-btn" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="settings-tabs">
+        <button class="tab active" data-stab="general" onclick="switchSettingsTab('general', this)">عام والروابط</button>
+        <button class="tab" data-stab="ticker" onclick="switchSettingsTab('ticker', this)">اللوحة المتحركة</button>
+        <button class="tab" data-stab="listings" onclick="switchSettingsTab('listings', this)">الإعلانات</button>
+        <button class="tab" data-stab="backup" onclick="switchSettingsTab('backup', this)">النسخ الاحتياطي</button>
+      </div>
+      <div id="settingsContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "manar_platform_state_v1";
+    const ADMIN_SESSION_KEY = "manar_admin_session_v1";
+    // رمز المرور الخاص بالإدارة (يمكن تغييره عند الحاجة)
+    const ADMIN_PASSCODE = "MN-2026-BML";
+
+    const DEFAULT_STATE = {
+      adminPhone: "212667076316",
+      socials: { facebook: "", instagram: "", tiktok: "", youtube: "" },
+      favorites: [],
+      tickerPaused: false,
+      tickerAnnouncements: [
+        { id: 101, tag: "جديد", text: "مرحباً بكم في منصة مَنار — دليل الدعم المدرسي ببني ملال ونواحيها", listingId: null },
+        { id: 102, tag: "تسجيل", text: "باب الإدراج المجاني مفتوح للأساتذة والمراكز عبر واتساب الإدارة", action: "add" }
+      ],
+      listings: [
+        {
+          id: 1,
+          type: "center",
+          featured: true,
+          name: "مركز نموذج التقوية",
+          subject: "متعدد المواد",
+          level: "باكالوريا",
+          area: "بني ملال - المدينة",
+          price: "ابتداءً من 250 د./شهر",
+          phone: "212667076316",
+          rating: "4.8",
+          bio: "نموذج قابل للتعديل أو الحذف من لوحة الإدارة يعرض بطاقة مركز دعم مع أفواج مصغرة."
+        },
+        {
+          id: 2,
+          type: "teacher",
+          featured: true,
+          name: "أستاذ نموذج الرياضيات",
+          subject: "الرياضيات",
+          level: "ثانوي تأهيلي",
+          area: "فم أودي",
+          price: "حسب الاتفاق",
+          phone: "212667076316",
+          rating: "4.9",
+          bio: "نموذج قابل للتعديل أو الحذف يعرض أستاذ للسوايع الفردية أو المجموعات الصغيرة."
+        },
+        {
+          id: 3,
+          type: "teacher",
+          featured: false,
+          name: "أستاذ(ة) نموذج اللغات",
+          subject: "الفرنسية",
+          level: "إعدادي",
+          area: "أولاد يعيش",
+          price: "200 د./شهر",
+          phone: "212667076316",
+          rating: "4.7",
+          bio: "نموذج قابل للتعديل أو الحذف بسهولة عند إدخال الأساتذة الفعليين."
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          socials: { ...DEFAULT_STATE.socials, ...(parsed.socials || {}) },
+          favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+          tickerAnnouncements: Array.isArray(parsed.tickerAnnouncements) ? parsed.tickerAnnouncements : DEFAULT_STATE.tickerAnnouncements,
+          listings: Array.isArray(parsed.listings) ? parsed.listings : DEFAULT_STATE.listings
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    let activeType = "all";
+    let activeSettingsTab = "general";
+    let pendingSettingsTab = "general";
+    let brandTapCount = 0;
+    let brandTapTimer = null;
+
+    function isAdminUnlocked() {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
+    }
+
+    function applyAdminUI() {
+      document.body.classList.toggle("admin-unlocked", isAdminUnlocked());
+    }
+
+    function handleBrandTap() {
+      brandTapCount += 1;
+      clearTimeout(brandTapTimer);
+      brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1600);
+      if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        openSettingsModal("general");
+      }
+    }
+
+    function verifyAdminPasscode(e) {
+      e.preventDefault();
+      const input = document.getElementById("adminCodeInput");
+      if (input.value === ADMIN_PASSCODE) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+        input.value = "";
+        closeModal("adminAuthModal");
+        applyAdminUI();
+        renderSettingsTab();
+        document.getElementById("settingsModal").classList.add("open");
+      } else {
+        alert("رمز المرور غير صحيح.");
+        input.focus();
+      }
+    }
+
+    function lockAdmin() {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      closeModal("settingsModal");
+      applyAdminUI();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function cleanPhone(p) {
+      let d = String(p || "").replace(/\D/g, "");
+      if (d.startsWith("0") && d.length === 10) d = "212" + d.slice(1);
+      return d || state.adminPhone;
+    }
+
+    function waUrl(phone, text) {
+      return `https://wa.me/${cleanPhone(phone)}?text=${encodeURIComponent(text || "")}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setType(type, el) {
+      activeType = type;
+      document.querySelectorAll(".tab[data-type]").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      renderAll();
+    }
+
+    function toggleFavorite(id) {
+      const idx = state.favorites.indexOf(id);
+      if (idx >= 0) state.favorites.splice(idx, 1);
+      else state.favorites.push(id);
+      saveState();
+    }
+
+    function getFiltered() {
+      const q = document.getElementById("qInput").value.trim().toLowerCase();
+      const subject = document.getElementById("subjectSelect").value;
+      const level = document.getElementById("levelSelect").value;
+      const area = document.getElementById("areaSelect").value;
+
+      return state.listings.filter(item => {
+        if (activeType === "favorites" && !state.favorites.includes(item.id)) return false;
+        if (activeType !== "all" && activeType !== "favorites" && item.type !== activeType) return false;
+        if (subject && item.subject !== subject) return false;
+        if (level && item.level !== level) return false;
+        if (area && item.area !== area) return false;
+        if (q) {
+          const hay = `${item.name} ${item.subject} ${item.level} ${item.area} ${item.bio}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function cardHTML(item) {
+      const isFav = state.favorites.includes(item.id);
+      const typeLabel = item.type === "center" ? "مركز دعم" : "أستاذ فردي";
+      const msg = `السلام عليكم، لقيت إعلانكم في منصة مَنار (${item.name} - ${item.subject}). بغيت معلومات حول الحصص والأثمنة.`;
+      return `
+        <article class="card ${item.featured ? "featured" : ""}">
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge">${typeLabel}</span>
+              ${item.featured ? '<span class="badge badge-gold">مميز</span>' : ""}
+              <span class="badge badge-green">مُدرج</span>
+            </div>
+            <button class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite(${item.id})" title="إضافة للمفضلة">♥</button>
+          </div>
+          <h3>${escapeHTML(item.name)}</h3>
+          <div class="meta">
+            <div class="meta-row">📘 <strong>${escapeHTML(item.subject)}</strong> · ${escapeHTML(item.level)}</div>
+            <div class="meta-row">📍 ${escapeHTML(item.area)}</div>
+            <div class="meta-row">⭐ التقييم: ${escapeHTML(item.rating || "4.8")} / 5</div>
+          </div>
+          <div class="card-footer">
+            <span class="price">${escapeHTML(item.price || "حسب الاتفاق")}</span>
+            <div class="card-actions">
+              <button class="btn btn-outline btn-sm" onclick="openDetails(${item.id})">تفاصيل</button>
+              <a class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener" href="${waUrl(item.phone, msg)}">واتساب</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderTicker() {
+      const bar = document.getElementById("tickerBar");
+      const btn = document.getElementById("tickerToggleBtn");
+      bar.classList.toggle("paused", !!state.tickerPaused);
+      btn.textContent = state.tickerPaused ? "تشغيل" : "إيقاف";
+
+      const autoItems = state.listings.slice(-3).reverse().map(l => ({
+        tag: "نشر حديث",
+        text: `${l.name} (${l.subject} — ${l.area})`,
+        listingId: l.id
+      }));
+
+      const items = [...state.tickerAnnouncements, ...autoItems];
+      const htmlItems = items.map((it, i) => `
+        <span class="ticker-item" onclick="handleTickerClick(${i})">
+          <span class="ticker-tag">${escapeHTML(it.tag || "جديد")}</span>
+          <span>${escapeHTML(it.text)}</span>
+        </span>
+      `).join("");
+
+      window.__tickerItems = items;
+      document.getElementById("tickerTrack").innerHTML = htmlItems + htmlItems;
+    }
+
+    function handleTickerClick(index) {
+      const items = window.__tickerItems || [];
+      const it = items[index % items.length];
+      if (!it) return;
+      if (it.listingId) openDetails(it.listingId);
+      else if (it.action === "add") openAddModal();
+    }
+
+    function toggleTicker() {
+      state.tickerPaused = !state.tickerPaused;
+      saveState();
+    }
+
+    function renderFooter() {
+      const disp = state.adminPhone.replace(/^212/, "0");
+      document.getElementById("footerPhone").textContent = `واتساب: ${disp}`;
+      document.getElementById("footerWaBtn").href = waUrl(state.adminPhone, "السلام عليكم إدارة منصة مَنار");
+
+      const defs = [
+        ["facebook", "فيسبوك"],
+        ["instagram", "إنستغرام"],
+        ["tiktok", "تيك توك"],
+        ["youtube", "يوتيوب"]
+      ];
+      document.getElementById("footerSocials").innerHTML = defs.map(([k, label]) => {
+        const url = (state.socials[k] || "").trim();
+        if (url) {
+          return `<a class="social-chip" target="_blank" rel="noopener" href="${escapeHTML(url)}">${label}</a>`;
+        }
+        return `<span class="social-chip">${label}</span>`;
+      }).join("");
+    }
+
+    function renderStats() {
+      document.getElementById("statTotal").textContent = state.listings.length;
+      document.getElementById("statCenters").textContent = state.listings.filter(x => x.type === "center").length;
+      document.getElementById("statTeachers").textContent = state.listings.filter(x => x.type === "teacher").length;
+      document.getElementById("statFavs").textContent = state.favorites.length;
+    }
+
+    function renderAll() {
+      const filtered = getFiltered();
+      const featured = filtered.filter(x => x.featured);
+
+      document.getElementById("countLabel").textContent = filtered.length;
+      document.getElementById("featuredSection").style.display = featured.length ? "block" : "none";
+      document.getElementById("featuredGrid").innerHTML = featured.map(cardHTML).join("");
+      document.getElementById("allGrid").innerHTML = filtered.length
+        ? filtered.map(cardHTML).join("")
+        : '<div class="card"><p style="margin:0;">لا توجد نتائج مطابقة للبحث الحالي.</p></div>';
+
+      renderStats();
+      renderTicker();
+      renderFooter();
+    }
+
+    function openDetails(id) {
+      const item = state.listings.find(x => x.id === id);
+      if (!item) return;
+      const msg = `السلام عليكم، تواصلت معكم عبر منصة مَنار بخصوص: ${item.name} (${item.subject} - ${item.level}).`;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalBody").innerHTML = `
+        <p style="margin-top:0; color:var(--muted);">${escapeHTML(item.bio)}</p>
+        <div class="meta" style="margin-bottom:16px;">
+          <div>📘 المادة: <strong>${escapeHTML(item.subject)}</strong></div>
+          <div>🎓 المستوى: <strong>${escapeHTML(item.level)}</strong></div>
+          <div>📍 المنطقة: <strong>${escapeHTML(item.area)}</strong></div>
+          <div>💰 الثمن التقريبي: <strong>${escapeHTML(item.price)}</strong></div>
+        </div>
+        <a class="btn btn-whatsapp" style="width:100%;" target="_blank" rel="noopener" href="${waUrl(item.phone, msg)}">تواصل مباشرة عبر واتساب</a>
+      `;
+      document.getElementById("detailsModal").classList.add("open");
+    }
+
+    function openAddModal() { document.getElementById("addModal").classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function submitListingToWhatsApp(e) {
+      e.preventDefault();
+      const text = [
+        "طلب إضافة إعلان مجاني في منصة مَنار:",
+        `- الصفة: ${document.getElementById("fType").value}`,
+        `- الاسم: ${document.getElementById("fName").value}`,
+        `- المادة: ${document.getElementById("fSubject").value}`,
+        `- المستوى: ${document.getElementById("fLevel").value}`,
+        `- المنطقة/الحي: ${document.getElementById("fArea").value}`,
+        `- واتساب: ${document.getElementById("fPhone").value}`,
+        `- ملاحظات: ${document.getElementById("fNotes").value || "لا يوجد"}`
+      ].join("\n");
+      window.open(waUrl(state.adminPhone, text), "_blank", "noopener");
+      closeModal("addModal");
+      e.target.reset();
+    }
+
+    function openSettingsModal(tab = "general") {
+      pendingSettingsTab = tab;
+      if (!isAdminUnlocked()) {
+        document.getElementById("adminAuthModal").classList.add("open");
+        setTimeout(() => document.getElementById("adminCodeInput").focus(), 60);
+        return;
+      }
+      activeSettingsTab = tab;
+      document.querySelectorAll(".settings-tabs .tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.stab === tab);
+      });
+      renderSettingsTab();
+      document.getElementById("settingsModal").classList.add("open");
+    }
+
+    function switchSettingsTab(tab, el) {
+      if (!isAdminUnlocked()) return;
+      activeSettingsTab = tab;
+      document.querySelectorAll(".settings-tabs .tab").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      renderSettingsTab();
+    }
+
+    function renderSettingsTab() {
+      if (!isAdminUnlocked()) return;
+      const box = document.getElementById("settingsContent");
+      if (activeSettingsTab === "general") {
+        box.innerHTML = `
+          <form onsubmit="saveGeneralSettings(event)" class="form-grid">
+            <div class="field full">
+              <label>رقم واتساب الإدارة</label>
+              <input id="sPhone" type="text" value="${escapeHTML(state.adminPhone)}" required />
+            </div>
+            <div class="field"><label>رابط فيسبوك</label><input id="sFb" type="url" value="${escapeHTML(state.socials.facebook)}" placeholder="https://..." /></div>
+            <div class="field"><label>رابط إنستغرام</label><input id="sIg" type="url" value="${escapeHTML(state.socials.instagram)}" placeholder="https://..." /></div>
+            <div class="field"><label>رابط تيك توك</label><input id="sTt" type="url" value="${escapeHTML(state.socials.tiktok)}" placeholder="https://..." /></div>
+            <div class="field"><label>رابط يوتيوب</label><input id="sYt" type="url" value="${escapeHTML(state.socials.youtube)}" placeholder="https://..." /></div>
+            <div class="field full" style="display:flex; justify-content:flex-end;">
+              <button class="btn btn-navy" type="submit">حفظ الإعدادات</button>
+            </div>
+          </form>
+        `;
+      } else if (activeSettingsTab === "ticker") {
+        box.innerHTML = `
+          <form onsubmit="addTickerItem(event)" class="form-grid" style="margin-bottom:16px;">
+            <div class="field"><label>الوسم</label><input id="tTag" type="text" value="جديد" required /></div>
+            <div class="field"><label>نص الإعلان</label><input id="tText" type="text" placeholder="مثال: افتتاح أفواج الباكالوريا..." required /></div>
+            <div class="field full"><button class="btn btn-green" type="submit">إضافة إلى اللوحة المتحركة</button></div>
+          </form>
+          ${state.tickerAnnouncements.map(a => `
+            <div class="list-item">
+              <div><strong>[${escapeHTML(a.tag)}]</strong> ${escapeHTML(a.text)}</div>
+              <button class="btn btn-danger btn-sm" onclick="deleteTickerItem(${a.id})">حذف</button>
+            </div>
+          `).join("")}
+        `;
+      } else if (activeSettingsTab === "listings") {
+        box.innerHTML = `
+          <form onsubmit="addListingFromSettings(event)" class="form-grid" style="margin-bottom:16px;">
+            <div class="field">
+              <label>النوع</label>
+              <select id="lType"><option value="teacher">أستاذ فردي</option><option value="center">مركز دعم</option></select>
+            </div>
+            <div class="field"><label>الاسم</label><input id="lName" type="text" required /></div>
+            <div class="field"><label>المادة</label><input id="lSubject" type="text" required /></div>
+            <div class="field"><label>المستوى</label><input id="lLevel" type="text" required /></div>
+            <div class="field"><label>المنطقة</label><input id="lArea" type="text" value="بني ملال - المدينة" required /></div>
+            <div class="field"><label>الثمن</label><input id="lPrice" type="text" value="حسب الاتفاق" /></div>
+            <div class="field"><label>واتساب</label><input id="lPhone" type="text" value="${escapeHTML(state.adminPhone)}" /></div>
+            <div class="field" style="display:flex; align-items:flex-end;">
+              <label style="display:flex; align-items:center; gap:6px; margin:0;"><input id="lFeat" type="checkbox" /> عرض مميز</label>
+            </div>
+            <div class="field full"><button class="btn btn-green" type="submit">إضافة إعلان</button></div>
+          </form>
+          ${state.listings.map(l => `
+            <div class="list-item">
+              <div><strong>${escapeHTML(l.name)}</strong> — ${escapeHTML(l.subject)} (${escapeHTML(l.area)})</div>
+              <button class="btn btn-danger btn-sm" onclick="deleteListing(${l.id})">حذف</button>
+            </div>
+          `).join("")}
+        `;
+      } else {
+        box.innerHTML = `
+          <p style="margin-top:0; color:var(--muted);">احفظ نسخة JSON من بيانات الموقع أو استعدها أو أرجع الإعدادات الافتراضية.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-navy" onclick="exportJSON()">تصدير JSON</button>
+            <label class="btn btn-outline">استيراد JSON <input type="file" accept="application/json" style="display:none" onchange="importJSON(event)" /></label>
+            <button class="btn btn-danger" onclick="resetDefaults()">استعادة الافتراضي</button>
+          </div>
+        `;
+      }
+    }
+
+    function saveGeneralSettings(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked()) return;
+      state.adminPhone = cleanPhone(document.getElementById("sPhone").value);
+      state.socials = {
+        facebook: document.getElementById("sFb").value.trim(),
+        instagram: document.getElementById("sIg").value.trim(),
+        tiktok: document.getElementById("sTt").value.trim(),
+        youtube: document.getElementById("sYt").value.trim()
+      };
+      saveState();
+      alert("تم حفظ الإعدادات بنجاح.");
+    }
+
+    function addTickerItem(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked()) return;
+      state.tickerAnnouncements.unshift({
+        id: Date.now(),
+        tag: document.getElementById("tTag").value.trim(),
+        text: document.getElementById("tText").value.trim()
+      });
+      saveState();
+      renderSettingsTab();
+    }
+
+    function deleteTickerItem(id) {
+      if (!isAdminUnlocked()) return;
+      state.tickerAnnouncements = state.tickerAnnouncements.filter(x => x.id !== id);
+      saveState();
+      renderSettingsTab();
+    }
+
+    function addListingFromSettings(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked()) return;
+      state.listings.unshift({
+        id: Date.now(),
+        type: document.getElementById("lType").value,
+        name: document.getElementById("lName").value.trim(),
+        subject: document.getElementById("lSubject").value.trim(),
+        level: document.getElementById("lLevel").value.trim(),
+        area: document.getElementById("lArea").value.trim(),
+        price: document.getElementById("lPrice").value.trim() || "حسب الاتفاق",
+        phone: cleanPhone(document.getElementById("lPhone").value),
+        rating: "4.9",
+        featured: document.getElementById("lFeat").checked,
+        bio: "تمت إضافته عبر لوحة إدارة منصة مَنار."
+      });
+      saveState();
+      renderSettingsTab();
+    }
+
+    function deleteListing(id) {
+      if (!isAdminUnlocked()) return;
+      state.listings = state.listings.filter(x => x.id !== id);
+      state.favorites = state.favorites.filter(x => x !== id);
+      saveState();
+      renderSettingsTab();
+    }
+
+    function exportJSON() {
+      if (!isAdminUnlocked()) return;
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "manar-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(e) {
+      if (!isAdminUnlocked()) return;
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = { ...structuredClone(DEFAULT_STATE), ...parsed };
+          saveState();
+          renderSettingsTab();
+          alert("تم استيراد النسخة الاحتياطية.");
+        } catch {
+          alert("ملف JSON غير صالح.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDefaults() {
+      if (!isAdminUnlocked()) return;
+      if (!confirm("هل تريد إرجاع البيانات إلى الحالة الافتراضية؟")) return;
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      renderSettingsTab();
+    }
+
+    // فتح وضع الإدارة تلقائياً إذا كان الرابط يحتوي على ?admin=MN-2026-BML
+    (function initAdminParam() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === ADMIN_PASSCODE) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+      }
+      applyAdminUI();
+    })();
+
+    renderAll();
+  </script>
+</body>
+</html>
